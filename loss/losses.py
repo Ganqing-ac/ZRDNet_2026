@@ -4,26 +4,15 @@ import torch.nn.functional as F
 from torchvision import models
   
 class ReconstructionLoss(nn.Module):
-    """
-    重建损失 (Reconstruction Loss)
-    """
     def __init__(self):
         super(ReconstructionLoss, self).__init__()
 
     def forward(self, I_low, R, L):
-        """
-        I: 原始低光照图像 [B, 3, H, W]
-        R: 提取出的结构图/反射图 [B, 3, H, W]
-        L_expanded: 扩展为三通道的光照图 [B, 3, H, W]
-        """
         I_reconstructed = R * L
         loss_recon = F.l1_loss(I_reconstructed, I_low)
         return loss_recon
 
 class L_control(nn.Module):
-    '''
-    改进后的光照控制损失 (Improved Illumination Control Loss)
-    '''
     def __init__(self, patch_size, gamma, mean_val=0.6):
         super(L_control, self).__init__()
         self.pool = nn.AvgPool2d(patch_size)
