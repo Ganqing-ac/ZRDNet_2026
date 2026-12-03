@@ -15,7 +15,7 @@ def load_img(filepath):
     img = Image.open(filepath).convert('RGB')
     return img
     
-class LOLv1TrainDataset(data.Dataset):           #数据集获取
+class LOLv1TrainDataset(data.Dataset):          
     def __init__(self, data_dir, transform=None):
         super(LOLv1TrainDataset, self).__init__()
         self.data_dir = data_dir
@@ -35,19 +35,19 @@ class LOLv1TrainDataset(data.Dataset):           #数据集获取
         _, file2 = os.path.split(data_filenames2[index])
         seed = random.randint(1, 1000000)
         seed = np.random.randint(seed) # make a seed with numpy generator 
-        if self.transform:              #随机对图像进行预处理
+        if self.transform:             
             random.seed(seed) # apply this seed to img tranfsorms
             torch.manual_seed(seed) # needed for torchvision 0.7
             im1 = self.transform(im1)       
             random.seed(seed)
             torch.manual_seed(seed)         
             im2 = self.transform(im2) 
-        return im1, im2, file1, file2           #输出低光图像、正常光图像以及对应的文件名
+        return im1, im2, file1, file2           
 
-    def __len__(self):          #数据集大小
+    def __len__(self):         
         return 485
 
-class LOLv1TestDataset(data.Dataset):           #数据集获取
+class LOLv1TestDataset(data.Dataset):           
     def __init__(self, data_dir, transform=None):
         super(LOLv1TestDataset, self).__init__()
         self.data_dir = data_dir
