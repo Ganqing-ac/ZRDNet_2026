@@ -3,22 +3,28 @@
 
 Official implementation of **ZRDNet: A Zero-Reference Retinex Decomposition Method for Low-Light Image Enhancement**.
 
-## Environment Setup
+## Introduction
+In this project, we use Python 3.7, Pytorch 1.13.1 and one NVIDIA RTX 4090 GPU. 
 
-1. Create and activate a Conda environment with Python 3.7:
+## Datasets and results
+Training dataset are available here [LOLv2-real](https://pan.baidu.com/s/1pk0rlc1o8WEO5kmV-nbbtg?pwd=0397)
 
-```bash
-conda create -n zrdnet python=3.7 -y
-conda activate zrdnet
+Testing dataset are available here [DICM](https://pan.baidu.com/s/10kSOxjr-GwcjgKL2PSLAlA?pwd=0211), [LIME](https://pan.baidu.com/s/1D3azJtIT3wDp10DULD5gOw?pwd=0212), [MEF](https://pan.baidu.com/s/1cAQTH8hvxtTVnkLCaUtUMQ?pwd=0213), [NPE](https://pan.baidu.com/s/17pzF3OTXvZ_bR69Hb8GZGA?pwd=0214), [VV](https://pan.baidu.com/s/1NiF89vSqKsTlm7hyU3M-rQ?pwd=0215)
+### Training
 
-# Example for CUDA 11.7
-pip install torch==1.13.1 torchvision==0.14.1 --index-url [https://download.pytorch.org/whl/cu117](https://download.pytorch.org/whl/cu117)
+To train the model, you need to prepare our training dataset.
 
-# Or CPU-only
-# pip install torch==1.13.1 torchvision==0.14.1
-
-bash
-pip install lpips opencv-python image-quality
-
-bash
+Check the dataset path in option.py, and then run:
+```
 python train.py
+```
+
+### Testing
+
+The pretrained model is in the ./weights.
+
+Check the model and image pathes in eval.py, and then run:
+
+```
+python test.py
+```
