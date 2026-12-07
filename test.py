@@ -12,7 +12,7 @@ eval_parser = argparse.ArgumentParser(description='Eval')
 eval_parser.add_argument('--pretrained', type=str, default='LOLv2_real', help='choose pretrained model')
 eval_parser.add_argument('--output_test_img_folder', type = str, default = './results', help = 'Location to save validation datasets')
 
-eval_parser.add_argument('--dataset_name', type=str, default='DICM', help='choose dataset for evaluation', choices=['LOLv1','LOLv2_real','LOLv2_syn','DICM', 'LIME', 'MEF', 'NPE', 'VV'])
+eval_parser.add_argument('--dataset_name', type=str, default='DICM', help='choose dataset for evaluation', choices=['DICM', 'LIME', 'MEF', 'NPE', 'VV'])
 eval_parser.add_argument('--LOLv1_dir', type=str, default='dataset/LOL/eval15/low', help='directory for LOLv1 dataset')
 eval_parser.add_argument('--LOLv2_real_dir', type=str, default='dataset/LOLv2/Real_captured/Test/Low', help='directory for LOLv2_real dataset')
 eval_parser.add_argument('--LOLv2_syn_dir', type=str, default='dataset/LOLv2/Synthetic/Test/Low', help='directory for LOLv2_syn dataset')
