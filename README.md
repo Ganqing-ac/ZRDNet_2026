@@ -12,7 +12,7 @@ Training dataset are available here [LOLv2-real](https://pan.baidu.com/s/1pk0rlc
 Testing dataset are available here [DICM](https://pan.baidu.com/s/10kSOxjr-GwcjgKL2PSLAlA?pwd=0211), [LIME](https://pan.baidu.com/s/1D3azJtIT3wDp10DULD5gOw?pwd=0212), [MEF](https://pan.baidu.com/s/1cAQTH8hvxtTVnkLCaUtUMQ?pwd=0213), [NPE](https://pan.baidu.com/s/17pzF3OTXvZ_bR69Hb8GZGA?pwd=0214), [VV](https://pan.baidu.com/s/1NiF89vSqKsTlm7hyU3M-rQ?pwd=0215)
 ### Training
 
-To train the model, you need to prepare our training dataset.
+To train the model, you need to prepare our training dataset and put it into ./dataset.
 
 Check the dataset path in option.py, and then run:
 ```
