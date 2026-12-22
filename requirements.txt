@@ -1,1 +1,4 @@
-
+opencv-python
+lpips
+image-quality
+scikit-image==0.18.3
